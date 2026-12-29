@@ -83,4 +83,21 @@ describe('signalk-delay', () => {
 
     assert.equal(node.send.callCount, 0)
   })
+  for (const [from, to] of [
+    [false, true],
+    [0, 1],
+    ['', 'open']
+  ]) {
+    it(`resets the timer when the value changes from ${JSON.stringify(from)}`, () => {
+      node._trigger('input', { payload: from })
+      clock.tick(5001)
+      node._trigger('input', { payload: to })
+      assert.equal(node.send.callCount, 0)
+
+      clock.tick(5001)
+      node._trigger('input', { payload: to })
+      assert.equal(node.send.callCount, 1)
+      assert.equal(node.send.getCall(0).args[0].payload, to)
+    })
+  }
 })

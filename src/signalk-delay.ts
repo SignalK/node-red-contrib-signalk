@@ -7,14 +7,10 @@ export default function (RED: NodeAPI) {
     node.on('input', (msg) => {
       const _ = node.context().global.get('lodash')
 
-      let firstMessage = node.context().get('firstMessage')
+      const firstMessage = node.context().get('firstMessage')
       const lastValue = node.context().get('lastValue')
 
-      if (lastValue && !_.isEqual(msg.payload, lastValue)) {
-        firstMessage = null
-      }
-
-      if (!firstMessage) {
+      if (!firstMessage || !_.isEqual(msg.payload, lastValue)) {
         node.context().set('firstMessage', Date.now())
         node.context().set('lastValue', msg.payload)
       } else {
