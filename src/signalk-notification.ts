@@ -26,10 +26,13 @@ export default function (RED: NodeAPI) {
       }
     }
 
+    // flows from node-red-embedded have the name without 'notifications.'
     const path =
       config.notification === 'any' || config.notification.length === 0
         ? 'notifications.*'
-        : config.notification
+        : config.notification.startsWith('notifications.')
+          ? config.notification
+          : `notifications.${config.notification}`
 
     const on_delta = (delta) => {
       try {
