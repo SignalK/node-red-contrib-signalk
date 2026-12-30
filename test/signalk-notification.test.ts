@@ -41,6 +41,14 @@ describe('signalk-notification', () => {
     assert.equal(path, 'notifications.my.alarm')
   })
 
+  it("adds 'notifications.' when the configured name comes without it", () => {
+    makeNode({ notification: 'my.alarm', state: 'any' })
+    server.emit('available')
+
+    const [, path] = server.subscribe.getCall(0).args
+    assert.equal(path, 'notifications.my.alarm')
+  })
+
   it("subscribes to notifications.* when notification is 'any'", () => {
     makeNode({ notification: 'any', state: 'any' })
     server.emit('available')
